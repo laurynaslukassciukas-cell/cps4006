@@ -12,12 +12,47 @@ function App() {
   const [estimatedCost, setEstimatedCost] = useState("");
 
   const handleJourneyPlan = () => {
-    setRecommendedRoute(
-      `Recommended route from ${startingLocation} to ${destination}: Bus Service (£2)`
-    );
+
+    if (startingLocation.trim() === "") {
+      setRecommendedRoute("Please enter a starting location.");
+      return;
+    }
+
+    if (destination.trim() === "") {
+      setRecommendedRoute("Please enter a destination.");
+      return;
+    }
+
+    if (destination.includes("Station")) {
+      setRecommendedRoute(
+        `Recommended route from ${startingLocation} to ${destination}: Train Service (£5)`
+      );
+    }
+
+    else if (destination.includes("Park")) {
+      setRecommendedRoute(
+        `Recommended route from ${startingLocation} to ${destination}: Bike Hire (£3)`
+      );
+    }
+
+    else {
+      setRecommendedRoute(
+        `Recommended route from ${startingLocation} to ${destination}: Bus Service (£2)`
+      );
+    }
   };
 
   const calculateFare = () => {
+
+    if (distance === "") {
+      setEstimatedCost("Please enter a distance.");
+      return;
+    }
+
+    if (distance <= 0) {
+      setEstimatedCost("Distance must be greater than 0.");
+      return;
+    }
 
     let cost = 0;
 
