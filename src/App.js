@@ -1,6 +1,21 @@
+import React, { useState } from 'react';
 import './App.css';
 
 function App() {
+  const [start, setStart] = useState('');
+  const [destination, setDestination] = useState('');
+  const [message, setMessage] = useState('');
+
+  const planJourney = () => {
+    if (start === '' || destination === '') {
+      setMessage('Please enter both locations.');
+    } else {
+      setMessage(
+        `Recommended route from ${start} to ${destination}: Bus Service (£2)`
+      );
+    }
+  };
+
   return (
     <div className="App">
       <h1>St Mary's Urban Mobility Hub</h1>
@@ -20,34 +35,51 @@ function App() {
       </ul>
 
       <h2>Journey Planner</h2>
-      <form>
-        <input type="text" placeholder="Starting Location" />
-        <br /><br />
 
-        <input type="text" placeholder="Destination" />
-        <br /><br />
+      <input
+        type="text"
+        placeholder="Starting Location"
+        value={start}
+        onChange={(e) => setStart(e.target.value)}
+      />
 
-        <button type="submit">Plan Journey</button>
-      </form>
+      <br /><br />
+
+      <input
+        type="text"
+        placeholder="Destination"
+        value={destination}
+        onChange={(e) => setDestination(e.target.value)}
+      />
+
+      <br /><br />
+
+      <button onClick={planJourney}>
+        Plan Journey
+      </button>
+
+      <p>{message}</p>
 
       <h2>Estimated Travel Costs</h2>
       <table border="1">
-        <tr>
-          <th>Transport</th>
-          <th>Estimated Cost</th>
-        </tr>
-        <tr>
-          <td>Bus</td>
-          <td>£2</td>
-        </tr>
-        <tr>
-          <td>Train</td>
-          <td>£5</td>
-        </tr>
-        <tr>
-          <td>Bike Hire</td>
-          <td>£3</td>
-        </tr>
+        <tbody>
+          <tr>
+            <th>Transport</th>
+            <th>Estimated Cost</th>
+          </tr>
+          <tr>
+            <td>Bus</td>
+            <td>£2</td>
+          </tr>
+          <tr>
+            <td>Train</td>
+            <td>£5</td>
+          </tr>
+          <tr>
+            <td>Bike Hire</td>
+            <td>£3</td>
+          </tr>
+        </tbody>
       </table>
     </div>
   );
