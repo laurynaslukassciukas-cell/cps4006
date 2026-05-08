@@ -9,6 +9,14 @@ function App() {
   const planJourney = () => {
     if (start === '' || destination === '') {
       setMessage('Please enter both locations.');
+    } else if (destination.includes('Station')) {
+      setMessage(
+        `Recommended route from ${start} to ${destination}: Train Service (£5)`
+      );
+    } else if (destination.includes('Park')) {
+      setMessage(
+        `Recommended route from ${start} to ${destination}: Bike Hire (£3)`
+      );
     } else {
       setMessage(
         `Recommended route from ${start} to ${destination}: Bus Service (£2)`
